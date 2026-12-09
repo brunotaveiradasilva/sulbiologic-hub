@@ -1,7 +1,7 @@
 import { MODO_DEMO } from '../api/api'
 import { useAuth } from '../features/auth/useAuth'
 import { TelaLogin } from '../features/auth/TelaLogin'
-import { PainelHub } from './PainelHub'
+import { PainelAlmoxarifado } from './PainelAlmoxarifado'
 import { AvisoServidorAcordando } from '../features/auth/AvisoServidorAcordando'
 
 /**
@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <>
-      <PainelHub
+      <PainelAlmoxarifado
         usuario={auth.usuario}
         nomeExibido={auth.nomeExibido ?? auth.usuario}
         isAdmin={auth.isAdmin}
