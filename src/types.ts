@@ -285,6 +285,36 @@ export interface ClienteCampanhaOrgannact {
   semanaPositivacao: number | null
 }
 
+/**
+ * Um cliente da campanha de recuperação da linha base Ourofino num mês: comprou linha base (sem Wellpet)
+ * entre 11 e 4 meses antes e ficou os 3 meses antes da campanha sem comprar. Fica com o representante da
+ * última compra de linha base. A lista é montada a partir da ADS; a linha base do mês vem da sincronização.
+ */
+export interface ClienteCampanhaRecuperacaoLb {
+  id: string
+  /** Mês da campanha, "2026-12". */
+  mes: string
+  /** Id do cliente na ADS. */
+  codigoCliente: string
+  nome: string
+  cnpjCpf: string
+  /** Segmento na ADS, ex.: "VETERINARIOS". */
+  segmento: string
+  /** Código do representante na ADS ("077"). */
+  representanteCodigoAds: string
+  representante: string
+  /** "2026-05-10": última compra de linha base, antes dos 3 meses parado. */
+  ultimaCompra: string | null
+  /** Linha base comprada nos 11 meses antes da campanha, em R$. */
+  linhaBaseAntes: number
+  /** Linha base comprada no mês da campanha, em R$ (venda menos devolução). */
+  linhaBaseReais: number
+  /** "2026-12-03"; null enquanto não voltou a comprar. */
+  primeiraCompra: string | null
+  /** Voltou a comprar linha base no mês. */
+  positivado: boolean
+}
+
 export interface Dados {
   materiais: Material[]
   agendamentos: Agendamento[]

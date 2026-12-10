@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import * as api from '../../api/api'
 import { ErroApi } from '../../api/api'
-import type { ClienteCampanhaOrgannact, ClienteCampanhaWellpet } from '../../types'
+import type { ClienteCampanhaOrgannact, ClienteCampanhaRecuperacaoLb, ClienteCampanhaWellpet } from '../../types'
 
 /** O que muda de uma campanha de positivação pra outra: as chamadas da API. */
 export interface ApiCampanha<T> {
@@ -138,6 +138,13 @@ const ORGANNACT: ApiCampanha<ClienteCampanhaOrgannact> = {
   progresso: api.progressoCampanhaOrgannact,
 }
 
+const RECUPERACAO_LB: ApiCampanha<ClienteCampanhaRecuperacaoLb> = {
+  listar: api.listarCampanhaRecuperacaoLb,
+  montar: api.montarCampanhaRecuperacaoLb,
+  sincronizar: api.sincronizarCampanhaRecuperacaoLb,
+  progresso: api.progressoCampanhaRecuperacaoLb,
+}
+
 /** Campanha Wellpet: quem da carteira nunca comprou Wellpet. */
 export function useCampanhaWellpet() {
   return useCampanhaPositivacao(WELLPET)
@@ -146,4 +153,9 @@ export function useCampanhaWellpet() {
 /** Campanha Organnact: toda a carteira de quem tem meta Organnact, com a positivação por semana. */
 export function useCampanhaOrgannact() {
   return useCampanhaPositivacao(ORGANNACT)
+}
+
+/** Recuperação da linha base: quem está há mais de 3 meses sem comprar linha base Ourofino. */
+export function useCampanhaRecuperacaoLb() {
+  return useCampanhaPositivacao(RECUPERACAO_LB)
 }

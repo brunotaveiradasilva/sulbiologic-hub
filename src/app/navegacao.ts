@@ -7,12 +7,13 @@ export const SUBABAS_METAS: { valor: SubabaMetas; rotulo: string }[] = [
 ]
 
 /** Subabas da área de Campanhas. */
-export type SubabaCampanhas = 'especialistaPet' | 'wellpet' | 'organnact'
+export type SubabaCampanhas = 'especialistaPet' | 'wellpet' | 'organnact' | 'recuperacaoLb'
 
 export const SUBABAS_CAMPANHAS: { valor: SubabaCampanhas; rotulo: string }[] = [
   { valor: 'especialistaPet', rotulo: 'Especialista Pet' },
   { valor: 'wellpet', rotulo: 'Positivação Wellpet' },
   { valor: 'organnact', rotulo: 'Positivação Organnact' },
+  { valor: 'recuperacaoLb', rotulo: 'Recuperação Linha Base' },
 ]
 
 /** Subabas da área de Dados. */

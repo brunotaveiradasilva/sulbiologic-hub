@@ -3,6 +3,7 @@ import * as mock from './apiMock'
 import type {
   Agendamento,
   ClienteCampanhaOrgannact,
+  ClienteCampanhaRecuperacaoLb,
   ClienteCampanhaWellpet,
   ClienteEspecialistaPet,
   Fornecedor,
@@ -570,4 +571,30 @@ export function sincronizarCampanhaOrgannact(mes: string): Promise<ClienteCampan
 export function progressoCampanhaOrgannact(mes: string): Promise<ProgressoCampanhaWellpet> {
   if (MOCK) return mock.progressoCampanhaOrgannact(mes)
   return requisitar(`/api/campanha-organnact/progresso?mes=${encodeURIComponent(mes)}`, { tempoLimiteMs: 0 })
+}
+
+/** Clientes da campanha de recuperação da linha base, de todos os meses — a tela filtra pelo mês escolhido. */
+export function listarCampanhaRecuperacaoLb(): Promise<ClienteCampanhaRecuperacaoLb[]> {
+  if (MOCK) return mock.listarCampanhaRecuperacaoLb()
+  return requisitar('/api/campanha-recuperacao-lb')
+}
+
+/**
+ * Começa a montar (ou refazer) a lista do mês — quem está há 3 meses sem comprar linha base — e volta na
+ * hora. Acompanhe com progressoCampanhaRecuperacaoLb; sem erro, chame sincronizarCampanhaRecuperacaoLb depois.
+ */
+export async function montarCampanhaRecuperacaoLb(mes: string): Promise<void> {
+  if (MOCK) return mock.montarCampanhaRecuperacaoLb(mes)
+  await requisitar(`/api/campanha-recuperacao-lb/montar?mes=${encodeURIComponent(mes)}`, { method: 'POST' })
+}
+
+/** Busca agora na ADS quem da lista voltou a comprar linha base no mês (o mês atual também roda sozinho todo dia). */
+export function sincronizarCampanhaRecuperacaoLb(mes: string): Promise<ClienteCampanhaRecuperacaoLb[]> {
+  if (MOCK) return mock.sincronizarCampanhaRecuperacaoLb(mes)
+  return requisitar(`/api/campanha-recuperacao-lb/sincronizar?mes=${encodeURIComponent(mes)}`, { method: 'POST' })
+}
+
+export function progressoCampanhaRecuperacaoLb(mes: string): Promise<ProgressoCampanhaWellpet> {
+  if (MOCK) return mock.progressoCampanhaRecuperacaoLb(mes)
+  return requisitar(`/api/campanha-recuperacao-lb/progresso?mes=${encodeURIComponent(mes)}`, { tempoLimiteMs: 0 })
 }
