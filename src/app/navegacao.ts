@@ -23,9 +23,10 @@ export const SUBABAS_DADOS: { valor: SubabaDados; rotulo: string }[] = [
 ]
 
 /** Subabas da área de Cadastros: tudo o que se cadastra no sistema fica junto aqui. */
-export type SubabaCadastros = 'fornecedores' | 'representantes' | 'metas' | 'usuarios'
+export type SubabaCadastros = 'materiais' | 'fornecedores' | 'representantes' | 'metas' | 'usuarios'
 
 const SUBABAS_CADASTROS: { valor: SubabaCadastros; rotulo: string }[] = [
+  { valor: 'materiais', rotulo: 'Materiais' },
   { valor: 'fornecedores', rotulo: 'Fornecedores' },
   { valor: 'representantes', rotulo: 'Representantes' },
   { valor: 'metas', rotulo: 'Metas' },
@@ -33,8 +34,9 @@ const SUBABAS_CADASTROS: { valor: SubabaCadastros; rotulo: string }[] = [
 ]
 
 /**
- * Cadastros é só do admin (os materiais saíram pro Retira). Lista vazia = a pessoa não vê a seção.
+ * Materiais cadastra quem vê o almoxarifado (admin e supervisor); o resto é só do admin.
+ * Lista vazia = a pessoa não vê a seção Cadastros.
  */
-export function subabasCadastros(isAdmin: boolean) {
-  return isAdmin ? SUBABAS_CADASTROS : []
+export function subabasCadastros(isAdmin: boolean, veAlmoxarifado: boolean) {
+  return SUBABAS_CADASTROS.filter((s) => (s.valor === 'materiais' ? veAlmoxarifado : isAdmin))
 }
