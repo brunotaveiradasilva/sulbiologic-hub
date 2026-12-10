@@ -1,16 +1,20 @@
-// Nome do hub em minúsculas, como o "retira" do Retira: "sulbiologic" forte e " hub" em cinza.
-// O ícone com o "S" fica só na aba do navegador (public/icone.svg).
+// Logotipo da marca: só o nome, "SulBiologic" em Bricolage Grotesque extra-bold, com "DISTRIBUIDORA"
+// espaçado embaixo. A cor vem do fundo (Azul Sul no branco, branco na chapa azul do menu).
+// A versão reduzida ("Sb" no quadrado azul) fica na aba do navegador e no ícone do app (public/icone.svg).
 
 interface LogoProps {
-  /** Tamanho da letra em pixels. */
+  /** Tamanho da letra do nome, em pixels. */
   size?: number
 }
 
-export function Logo({ size = 17 }: LogoProps) {
+export function Logo({ size = 22 }: LogoProps) {
   return (
     <span className="logo">
       <span className="logo-nome" style={{ fontSize: size }} aria-hidden="true">
-        sulbiologic<span className="logo-nome-hub"> hub</span>
+        SulBiologic
+      </span>
+      <span className="logo-sub" style={{ fontSize: Math.max(7, Math.round(size * 0.3)) }} aria-hidden="true">
+        DISTRIBUIDORA
       </span>
       <span className="sr-only">SulBiologic Hub</span>
     </span>

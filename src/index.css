@@ -1,48 +1,52 @@
-/* Identidade no jeito do Retira, com a cor da SulBiologic.
-   Base neutra (branco, cinzas sem tom, tinta quase preta), Geist, cantos de 10px, divisões por linha
-   de 1px e cartões com borda fina. O azul do logo aparece só onde importa: botão principal, item
-   ativo do menu, foco, links e a faixa de progresso das metas. "sulbiologic hub" escrito abre o menu. */
+/* Identidade da SulBiologic (apresentação da marca, dez/2026).
+   Azul Sul e branco na base, grafite no texto, verde só nos selos de "deu certo". Bricolage Grotesque
+   nos títulos e no logo, Inter no texto, nas tabelas e nos números. O menu lateral é a versão
+   "principal" do logo: chapa azul com o nome em branco. Cantos de 10px, divisões por linha de 1px e
+   cartões com borda fina. */
 
 :root {
     /* Diz pro navegador qual tema está valendo: barras de rolagem e caixinhas nativas acompanham. */
     color-scheme: light;
-    --marca: #104D90;
-    --marca-clara: #338DCC;
+    /* Paleta da marca. Proporção de uso: azul 50% · branco 32% · grafite 8% · verde 6% · âmbar 4%. */
+    --marca: #0E3A73;          /* Azul Sul */
+    --marca-clara: #3E7BC8;
+    --grafite: #0F1B2D;
+    --verde: #1FBF7A;          /* Verde Broto: selos, meta batida */
+    --ambar: #FFB547;          /* Âmbar Pet: só onde há ação de compra/oferta */
     --ground: #FFFFFF;
     --surface: #FFFFFF;
-    --surface-2: #F5F5F5;
-    --line: #E5E5E5;
-    --line-strong: #D4D4D4;
-    --divider: #EDEDED;
-    --ink: #0A0A0A;
-    --ink-2: #525252;
-    --seta-select: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M3 4.5L6 7.5L9 4.5%27 stroke=%27%23737373%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
-    --ink-3: #737373;
-    --accent: #104D90;
-    --accent-hover: #0B3D75;
+    --surface-2: #F3F5F9;
+    --line: #E3E7EE;
+    --line-strong: #CDD4DF;
+    --divider: #EBEEF3;
+    --ink: #0F1B2D;
+    --ink-2: #4A5568;
+    --seta-select: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M3 4.5L6 7.5L9 4.5%27 stroke=%27%236B7588%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
+    --ink-3: #6B7588;
+    --accent: #0E3A73;
+    --accent-hover: #0A2C59;
     --accent-ink: #FFFFFF;
-    --accent-soft: #E7EDF4;
-    /* Menu lateral: claro, separado da área de trabalho só por uma linha (como no Retira). */
-    --rail: #FAFAFA;
-    --rail-ink: #0A0A0A;
-    --rail-ink-2: #737373;
-    --rail-hover: #F0F0F0;
-    --rail-ativo: #E7EDF4;
-    --rail-ativo-ink: #104D90;
-    --rail-linha: #E5E5E5;
-    --st-agendado: #737373;
+    --accent-soft: #E6EDF6;
+    /* Menu lateral: chapa Azul Sul, com o logo e os itens em branco. */
+    --rail: #0E3A73;
+    --rail-ink: #FFFFFF;
+    --rail-ink-2: rgba(255, 255, 255, .72);
+    --rail-hover: rgba(255, 255, 255, .08);
+    --rail-ativo: rgba(255, 255, 255, .15);
+    --rail-ativo-ink: #FFFFFF;
+    --rail-linha: rgba(255, 255, 255, .14);
+    --st-agendado: #6B7588;
     --st-retirado: #A64B00;
-    --st-devolvido: #1D7A3A;
+    --st-devolvido: #0F7A4C;
     --st-atrasado: #DC2626;
     --shadow: none;
-    --shadow-flutuante: 0 1px 2px rgba(0, 0, 0, .05), 0 16px 40px -16px rgba(0, 0, 0, .22);
+    --shadow-flutuante: 0 1px 2px rgba(15, 27, 45, .06), 0 16px 40px -16px rgba(15, 27, 45, .25);
     --radius: 10px;
     --radius-lg: 14px;
     --pill: 999px;
-    --fs-display: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --fs-body: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --fs-mono: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-    /* A Geist não tem larguras: os antigos "largo" e "muito largo" ficam na largura normal. */
+    --fs-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fs-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fs-mono: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --larga: 100%;
     --muito-larga: 100%;
   }
@@ -50,30 +54,31 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --ground: #0A0A0A;
-      --surface: #171717;
-      --surface-2: #262626;
-      --line: #2E2E2E;
-      --line-strong: #404040;
-      --divider: #242424;
-      --ink: #FAFAFA;
-      --ink-2: #A1A1A1;
-      --seta-select: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M3 4.5L6 7.5L9 4.5%27 stroke=%27%23A1A1A1%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
-      --ink-3: #8A8A8A;
-      --accent: #5EA8E8;
-      --accent-hover: #7DBAF0;
+      --ground: #0A1220;
+      --surface: #111B2C;
+      --surface-2: #1A2638;
+      --line: #24324A;
+      --line-strong: #34445E;
+      --divider: #1D2940;
+      --ink: #EEF2F8;
+      --ink-2: #A7B1C2;
+      --seta-select: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M3 4.5L6 7.5L9 4.5%27 stroke=%27%23A7B1C2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
+      --ink-3: #8591A6;
+      --marca-clara: #6FA6EA;
+      --accent: #6FA6EA;
+      --accent-hover: #8DBAF0;
       --accent-ink: #06121F;
-      --accent-soft: #12263D;
-      --rail: #121212;
-      --rail-ink: #FAFAFA;
-      --rail-ink-2: #A1A1A1;
-      --rail-hover: #1F1F1F;
-      --rail-ativo: #12263D;
-      --rail-ativo-ink: #7DBAF0;
-      --rail-linha: #262626;
-      --st-agendado: #A1A1A1;
-      --st-retirado: #FFA23A;
-      --st-devolvido: #3DD36E;
+      --accent-soft: #14294A;
+      --rail: #0B2246;
+      --rail-ink: #FFFFFF;
+      --rail-ink-2: rgba(255, 255, 255, .68);
+      --rail-hover: rgba(255, 255, 255, .07);
+      --rail-ativo: rgba(255, 255, 255, .13);
+      --rail-ativo-ink: #FFFFFF;
+      --rail-linha: rgba(255, 255, 255, .1);
+      --st-agendado: #A7B1C2;
+      --st-retirado: #FFB547;
+      --st-devolvido: #3DDC97;
       --st-atrasado: #FF5A5F;
       --shadow: none;
       --shadow-flutuante: 0 24px 60px -18px rgba(0, 0, 0, .8);
@@ -82,30 +87,31 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --ground: #0A0A0A;
-    --surface: #171717;
-    --surface-2: #262626;
-    --line: #2E2E2E;
-    --line-strong: #404040;
-    --divider: #242424;
-    --ink: #FAFAFA;
-    --ink-2: #A1A1A1;
-    --seta-select: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M3 4.5L6 7.5L9 4.5%27 stroke=%27%23A1A1A1%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
-    --ink-3: #8A8A8A;
-    --accent: #5EA8E8;
-    --accent-hover: #7DBAF0;
+    --ground: #0A1220;
+    --surface: #111B2C;
+    --surface-2: #1A2638;
+    --line: #24324A;
+    --line-strong: #34445E;
+    --divider: #1D2940;
+    --ink: #EEF2F8;
+    --ink-2: #A7B1C2;
+    --seta-select: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M3 4.5L6 7.5L9 4.5%27 stroke=%27%23A7B1C2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
+    --ink-3: #8591A6;
+    --marca-clara: #6FA6EA;
+    --accent: #6FA6EA;
+    --accent-hover: #8DBAF0;
     --accent-ink: #06121F;
-    --accent-soft: #12263D;
-    --rail: #121212;
-    --rail-ink: #FAFAFA;
-    --rail-ink-2: #A1A1A1;
-    --rail-hover: #1F1F1F;
-    --rail-ativo: #12263D;
-    --rail-ativo-ink: #7DBAF0;
-    --rail-linha: #262626;
-    --st-agendado: #A1A1A1;
-    --st-retirado: #FFA23A;
-    --st-devolvido: #3DD36E;
+    --accent-soft: #14294A;
+    --rail: #0B2246;
+    --rail-ink: #FFFFFF;
+    --rail-ink-2: rgba(255, 255, 255, .68);
+    --rail-hover: rgba(255, 255, 255, .07);
+    --rail-ativo: rgba(255, 255, 255, .13);
+    --rail-ativo-ink: #FFFFFF;
+    --rail-linha: rgba(255, 255, 255, .1);
+    --st-agendado: #A7B1C2;
+    --st-retirado: #FFB547;
+    --st-devolvido: #3DDC97;
     --st-atrasado: #FF5A5F;
     --shadow: none;
     --shadow-flutuante: 0 24px 60px -18px rgba(0, 0, 0, .8);
@@ -130,7 +136,7 @@
   * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
   a { color: var(--accent); text-underline-offset: 3px; }
 
-  h1, h2, h3 { font-family: var(--fs-display); font-weight: 600; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--fs-display); font-weight: 700; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
 
   button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 
@@ -150,11 +156,15 @@
     padding: 20px 12px 14px;
     order: -1;
   }
-  /* Logo (src/shared/components/Logo.tsx): só o nome "sulbiologic hub", como o "retira" do Retira. */
-  .menu-lateral-marca { display: flex; padding: 4px 10px 22px; }
-  .logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
-  .logo-nome { font-weight: 600; letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
-  .logo-nome-hub { font-weight: 400; color: var(--ink-3); }
+  /* Logo (src/shared/components/Logo.tsx): "SulBiologic" em Bricolage extra-bold com "DISTRIBUIDORA"
+     espaçado embaixo. Azul Sul no fundo branco; branco na chapa azul do menu. */
+  .menu-lateral-marca { display: flex; padding: 6px 10px 24px; }
+  .logo { display: inline-flex; flex-direction: column; align-items: center; color: var(--marca); }
+  .logo-nome { font-family: var(--fs-display); font-weight: 800; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+  .logo-sub { font-family: var(--fs-body); font-weight: 500; letter-spacing: .42em; margin-right: -.42em; line-height: 1; margin-top: .55em; white-space: nowrap; opacity: .8; }
+  .menu-lateral .logo { color: var(--rail-ink); }
+  :root[data-theme="dark"] .logo { color: var(--ink); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { color: var(--ink); } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Escolha de tema no menu da conta: trilho cinza com a opção escolhida em branco (como os .filters). */
@@ -236,7 +246,7 @@
     font-size: 13.5px; font-weight: 600;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .menu-lateral .avatar-btn { background: var(--accent-soft); border-color: var(--rail-linha); color: var(--accent); }
+  .menu-lateral .avatar-btn { background: var(--rail-ativo); border-color: var(--rail-linha); color: var(--rail-ink); }
 
   .menu-dropdown {
     position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 30; min-width: 210px;
@@ -336,7 +346,7 @@
       width: 30px; height: 30px; font-size: 12px; border-width: 0;
       box-shadow: 0 0 0 2px transparent; transition: box-shadow .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1);
     }
-    .menu-lateral-rodape.is-atual .avatar-btn, .menu-lateral-rodape.is-ativo .avatar-btn { box-shadow: 0 0 0 2px var(--accent); }
+    .menu-lateral-rodape.is-atual .avatar-btn, .menu-lateral-rodape.is-ativo .avatar-btn { box-shadow: 0 0 0 2px var(--rail-ativo-ink); }
 
     /* "Mais"/conta: folha que sobe de baixo, sobre um véu escuro. */
     .menu-folha-fundo {
@@ -391,12 +401,13 @@
   .login-page {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     padding: 22px;
-    background: var(--surface-2);
+    /* A capa da marca: chapa Azul Sul com o cartão branco em cima. */
+    background: var(--rail);
   }
   .login-card {
     width: 100%; max-width: 368px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .04); padding: 28px 28px 30px;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .45); padding: 28px 28px 30px;
     display: flex; flex-direction: column; gap: 16px;
   }
   .login-brand { text-align: left; margin-bottom: 8px; display: grid; gap: 18px; justify-items: start; }
@@ -490,7 +501,7 @@
   }
   .stat .label { font-size: 13px; color: var(--ink-3); font-weight: 450; }
   .stat .value {
-    font-family: var(--fs-display); font-size: 30px; font-weight: 600;
+    font-family: var(--fs-body); font-size: 30px; font-weight: 600;
     line-height: 1.15; letter-spacing: -.025em;
     font-variant-numeric: tabular-nums; color: var(--stat-color, var(--ink));
   }
@@ -573,7 +584,7 @@
     display: flex; align-items: center; gap: 8px; padding: 14px 20px;
     border-bottom: 1px solid var(--line); position: sticky; left: 0;
   }
-  .cal-titulo { margin: 0 auto 0 0; font-family: var(--fs-display); font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .cal-titulo { margin: 0 auto 0 0; font-family: var(--fs-display); font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
   .cal-topo .btn { min-width: 36px; }
   .cal-grade { min-width: 700px; }
   .cal-dias-semana, .cal-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -938,7 +949,7 @@
   }
   :root[data-theme="dark"] .meta-progress-fill { background: var(--marca-clara); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .meta-progress-fill { background: var(--marca-clara); } }
-  .meta-progress-fill.is-complete { background: var(--st-devolvido); }
+  .meta-progress-fill.is-complete { background: var(--verde); }
   .faixa-texto {
     position: absolute; inset: 0 auto 0 0; width: 100cqw;
     display: flex; align-items: center; padding: 0 8px;
@@ -1198,7 +1209,7 @@
     /* Parada no topo ela é transparente (o título grande aparece por baixo); rolando, vira chapa. */
     .barra-topo.is-rolado { background: var(--ground); box-shadow: 0 1px 0 var(--line); }
     .barra-topo-titulo {
-      font-family: var(--fs-display); font-weight: 600; font-size: 16px; letter-spacing: -.015em;
+      font-family: var(--fs-display); font-weight: 700; font-size: 16px; letter-spacing: -.015em;
       opacity: 0; transform: translateY(6px);
       transition: opacity .2s ease, transform .3s cubic-bezier(.2, .8, .2, 1);
     }

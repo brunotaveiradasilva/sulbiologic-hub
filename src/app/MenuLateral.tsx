@@ -166,7 +166,7 @@ export function MenuLateral({
   return (
     <aside className="menu-lateral" style={{ '--itens': naBarra.length } as CSSProperties}>
       <div className="menu-lateral-marca">
-        <Logo size={18} />
+        <Logo size={24} />
       </div>
 
       <nav className="menu-lateral-nav" aria-label="Navegação principal">
