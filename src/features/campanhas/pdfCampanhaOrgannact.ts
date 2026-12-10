@@ -1,6 +1,6 @@
 import { SEMANAS, detalheCliente, reaisDaSemana, rotuloDias } from './campanhaOrgannact'
 import { dataDeHojeParaArquivo, rotuloMes, rotuloMesCurto } from '../../shared/lib/mes'
-import { carregarLogo } from '../metas/pdfMetasRepresentante'
+import { carregarLogo } from '../../shared/lib/logoPdf'
 import { formatarValorMeta } from '../../shared/lib/unidadeMeta'
 import type { ClienteCampanhaOrgannact } from '../../types'
 
@@ -39,7 +39,7 @@ export async function exportarPdfCampanhaOrgannact({ mes, filtro, representantes
 
     const larguraLogo = 30
     const alturaLogo = larguraLogo * logo.proporcao
-    doc.addImage(logo.dados, 'PNG', margem, 9, larguraLogo, alturaLogo)
+    doc.addImage(logo.dados, 'PNG', margem, 9, larguraLogo, alturaLogo, undefined, 'FAST')
     doc.setFont('helvetica', 'normal')
     doc.setTextColor(...COR_SUAVE)
     doc.setFontSize(9)

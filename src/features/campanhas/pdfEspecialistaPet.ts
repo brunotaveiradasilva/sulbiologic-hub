@@ -6,7 +6,7 @@ import {
   realizadoTotalEfetivo,
   type OrdemClientesEspecialistaPet,
 } from './especialistaPet'
-import { carregarLogo } from '../metas/pdfMetasRepresentante'
+import { carregarLogo } from '../../shared/lib/logoPdf'
 import type { ClienteEspecialistaPet } from '../../types'
 
 const COR_TEXTO: [number, number, number] = [29, 29, 31]
@@ -47,7 +47,7 @@ export async function exportarPdfEspecialistaPet({ mes, representantes, ordem }:
 
     const larguraLogo = 30
     const alturaLogo = larguraLogo * logo.proporcao
-    doc.addImage(logo.dados, 'PNG', margem, 9, larguraLogo, alturaLogo)
+    doc.addImage(logo.dados, 'PNG', margem, 9, larguraLogo, alturaLogo, undefined, 'FAST')
     doc.setFont('helvetica', 'normal')
     doc.setTextColor(...COR_SUAVE)
     doc.setFontSize(9)

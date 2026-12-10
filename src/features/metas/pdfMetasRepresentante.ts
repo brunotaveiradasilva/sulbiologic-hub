@@ -2,7 +2,7 @@ import { dataDeHojeParaArquivo, rotuloMes, rotuloMesCurto } from '../../shared/l
 import { formatarValorMeta } from '../../shared/lib/unidadeMeta'
 import { rotuloPeriodoMeta } from './periodoMeta'
 import type { MetaRepresentante, Meta } from '../../types'
-import urlLogo from '../../assets/logo-sulbiologic.png'
+import { carregarLogo } from '../../shared/lib/logoPdf'
 
 export interface LinhaPdfMeta {
   meta: Meta
@@ -29,22 +29,6 @@ const COR_TRILHA: [number, number, number] = [229, 229, 234]
 const COR_BARRA: [number, number, number] = [0, 113, 227]
 const COR_COMPLETA: [number, number, number] = [52, 168, 83]
 
-/** Passa o logo por um canvas: o PNG original é entrelaçado, e o jsPDF lida melhor com a versão redesenhada. */
-export function carregarLogo(): Promise<{ dados: string; proporcao: number }> {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = img.naturalWidth
-      canvas.height = img.naturalHeight
-      canvas.getContext('2d')!.drawImage(img, 0, 0)
-      resolve({ dados: canvas.toDataURL('image/png'), proporcao: img.naturalHeight / img.naturalWidth })
-    }
-    img.onerror = reject
-    img.src = urlLogo
-  })
-}
-
 const pct = (n: number) => `${n.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}%`
 
 /**
@@ -63,7 +47,7 @@ export async function exportarPdfMetasRepresentante({ representante, mes, grupos
 
   const larguraLogo = 36
   const alturaLogo = larguraLogo * logo.proporcao
-  doc.addImage(logo.dados, 'PNG', margem, 10, larguraLogo, alturaLogo)
+  doc.addImage(logo.dados, 'PNG', margem, 10, larguraLogo, alturaLogo, undefined, 'FAST')
 
   doc.setTextColor(...COR_SUAVE)
   doc.setFontSize(9)
