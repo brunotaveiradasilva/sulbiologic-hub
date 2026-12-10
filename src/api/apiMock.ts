@@ -4,6 +4,7 @@ import type { DadosUsuario, LinhaPlanilhaEspecialistaPet } from './api'
 import type {
   Agendamento,
   ClienteCampanhaOrgannact,
+  ClienteCampanhaRecuperacaoLb,
   ClienteCampanhaWellpet,
   ClienteEspecialistaPet,
   Fornecedor,
@@ -878,4 +879,62 @@ export function sincronizarCampanhaOrgannact(mes: string): Promise<ClienteCampan
 
 export function progressoCampanhaOrgannact(mes: string): Promise<{ percentual: number | null; erro: string | null }> {
   return Promise.resolve({ percentual: progressoWellpet.get(`organnact:${mes}`) ?? null, erro: null })
+}
+
+let campanhaRecuperacaoLb: ClienteCampanhaRecuperacaoLb[] = []
+
+export function listarCampanhaRecuperacaoLb(): Promise<ClienteCampanhaRecuperacaoLb[]> {
+  return Promise.resolve(campanhaRecuperacaoLb)
+}
+
+/** Uma lista inventada (mas fixa) por representante; a positivação começa zerada, como na API. */
+export function montarCampanhaRecuperacaoLb(mes: string): Promise<void> {
+  const representantes = [
+    ['077', 'EMANUEL CIRILO CASTEDO VENTURA EMPRESA'],
+    ['021', 'EMERSON ALEXANDRE DA SILVA'],
+    ['053', 'JOSENIAS LOPES DE SOUZA'],
+    ['079', 'NAYARA NUNES DA SILVA'],
+  ]
+  const segmentos = ['VETERINARIOS', 'PET SHOP', 'AGROPECUARIA']
+  const novos: ClienteCampanhaRecuperacaoLb[] = Array.from({ length: 46 }, (_, i) => {
+    const [codigo, nome] = representantes[i % representantes.length]
+    return {
+      id: novoId('lb'),
+      mes,
+      codigoCliente: String(30000 + i * 41),
+      nome: `CLIENTE LINHA BASE ${i + 1}`,
+      cnpjCpf: String(30000000000000 + i * 7654321),
+      segmento: segmentos[i % segmentos.length],
+      representanteCodigoAds: codigo,
+      representante: nome,
+      ultimaCompra: `${somarMeses(mes, -4 - (i % 7))}-${String(1 + (i % 27)).padStart(2, '0')}`,
+      linhaBaseAntes: Math.round(300 + sorteioFixo(`lb${i}`) * 4500),
+      linhaBaseReais: 0,
+      primeiraCompra: null,
+      positivado: false,
+    }
+  })
+  demorarComProgresso(`lb:${mes}`, () => {
+    campanhaRecuperacaoLb = [...campanhaRecuperacaoLb.filter((c) => c.mes !== mes), ...novos]
+  })
+  return Promise.resolve()
+}
+
+/** Uns 20% da lista voltam a comprar. */
+export function sincronizarCampanhaRecuperacaoLb(mes: string): Promise<ClienteCampanhaRecuperacaoLb[]> {
+  campanhaRecuperacaoLb = campanhaRecuperacaoLb.map((c) => {
+    if (c.mes !== mes) return c
+    const voltou = mes <= mesAtual() && sorteioFixo(c.codigoCliente + mes) < 0.2
+    return {
+      ...c,
+      linhaBaseReais: voltou ? Math.round(150 + sorteioFixo(c.id) * 2000) : 0,
+      primeiraCompra: voltou ? `${mes}-${String(1 + Math.floor(sorteioFixo(c.nome) * 9)).padStart(2, '0')}` : null,
+      positivado: voltou,
+    }
+  })
+  return demorarComProgresso(`lb:${mes}`, () => campanhaRecuperacaoLb.filter((c) => c.mes === mes))
+}
+
+export function progressoCampanhaRecuperacaoLb(mes: string): Promise<{ percentual: number | null; erro: string | null }> {
+  return Promise.resolve({ percentual: progressoWellpet.get(`lb:${mes}`) ?? null, erro: null })
 }

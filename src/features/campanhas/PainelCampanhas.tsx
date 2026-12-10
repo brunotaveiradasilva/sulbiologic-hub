@@ -1,4 +1,5 @@
 import { ConsultaCampanhaOrgannact } from './ConsultaCampanhaOrgannact'
+import { ConsultaCampanhaRecuperacaoLb } from './ConsultaCampanhaRecuperacaoLb'
 import { ConsultaCampanhaWellpet } from './ConsultaCampanhaWellpet'
 import { ConsultaEspecialistaPet } from './ConsultaEspecialistaPet'
 import { SUBABAS_CAMPANHAS, type SubabaCampanhas } from '../../app/navegacao'
@@ -31,6 +32,7 @@ export function PainelCampanhas({ subaba, aoMudarSubaba, isAdmin }: Props) {
       {subaba === 'especialistaPet' ? <ConsultaEspecialistaPet podeEditar={isAdmin} /> : null}
       {subaba === 'wellpet' ? <ConsultaCampanhaWellpet podeEditar={isAdmin} /> : null}
       {subaba === 'organnact' ? <ConsultaCampanhaOrgannact podeEditar={isAdmin} /> : null}
+      {subaba === 'recuperacaoLb' ? <ConsultaCampanhaRecuperacaoLb podeEditar={isAdmin} /> : null}
     </section>
   )
 }
