@@ -410,8 +410,8 @@
     box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .45); padding: 28px 28px 30px;
     display: flex; flex-direction: column; gap: 16px;
   }
-  .login-brand { text-align: left; margin-bottom: 8px; display: grid; gap: 18px; justify-items: start; }
-  .login-brand .logo { margin-bottom: 6px; justify-self: center; }
+  .login-brand { text-align: center; margin-bottom: 8px; display: grid; gap: 18px; justify-items: center; }
+  .login-brand .logo { margin-bottom: 6px; }
   .login-brand h1 { font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
   .login-brand .sub { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
   .login-demo { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); background: var(--accent-soft); border-radius: var(--radius); padding: 10px 12px; }
