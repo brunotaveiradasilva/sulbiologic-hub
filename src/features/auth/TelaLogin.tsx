@@ -23,7 +23,7 @@ export function TelaLogin({ entrando, erro, aoEntrar }: Props) {
     <div className="login-page">
       <form className="login-card" onSubmit={enviar}>
         <div className="login-brand">
-          <Logo size={21} />
+          <Logo size={30} />
           <div>
             <h1>Entrar no Hub</h1>
             <span className="sub">Use seu usuário e senha.</span>

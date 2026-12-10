@@ -7,7 +7,7 @@ export type Tema = 'sistema' | 'claro' | 'escuro'
 const CHAVE = 'sulbiologic-hub:tema'
 
 /** Cor da barra do sistema (Android/iOS) em cada tema: a mesma do fundo da tela. */
-const COR_BARRA = { claro: '#FFFFFF', escuro: '#0A0A0A' } as const
+const COR_BARRA = { claro: '#FFFFFF', escuro: '#0A1220' } as const
 
 export function lerTema(): Tema {
   try {
