@@ -158,7 +158,7 @@
   }
   /* Logo (src/shared/components/Logo.tsx): "SulBiologic" em Bricolage extra-bold com "DISTRIBUIDORA"
      espaçado embaixo. Azul Sul no fundo branco; branco na chapa azul do menu. */
-  .menu-lateral-marca { display: flex; padding: 6px 10px 24px; }
+  .menu-lateral-marca { display: flex; justify-content: center; padding: 6px 10px 24px; }
   .logo { display: inline-flex; flex-direction: column; align-items: center; color: var(--marca); }
   .logo-nome { font-family: var(--fs-display); font-weight: 800; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
   .logo-sub { font-family: var(--fs-body); font-weight: 500; letter-spacing: .42em; margin-right: -.42em; line-height: 1; margin-top: .55em; white-space: nowrap; opacity: .8; }
